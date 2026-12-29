@@ -815,74 +815,42 @@ fun SettingsScreen(
     }
 
     if (showClearCoverCacheDialog) {
-        AlertDialog(
-            onDismissRequest = { showClearCoverCacheDialog = false },
-            icon = {
-                Icon(
-                    imageVector = Icons.Rounded.DeleteOutline,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary
-                )
-            },
-            title = { Text(stringResource(R.string.settings_clear_cover_cache_confirm_title)) },
-            text = { Text(stringResource(R.string.settings_clear_cover_cache_confirm_body)) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        showClearCoverCacheDialog = false
-                        viewModel.clearCoverCache { result ->
-                            Toast.makeText(
-                                context,
-                                if (result.fullyCleared) coverCacheClearedMessage else coverCachePartiallyClearedMessage,
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        }
-                    }
-                ) {
-                    Text(stringResource(R.string.settings_clear_cover_cache_action))
+        com.sbro.emucorea.ui.common.DestructiveConfirmDialog(
+            title = stringResource(R.string.settings_clear_cover_cache_confirm_title),
+            message = stringResource(R.string.settings_clear_cover_cache_confirm_body),
+            confirmLabel = stringResource(R.string.settings_clear_cover_cache_action),
+            icon = Icons.Rounded.DeleteOutline,
+            onConfirm = {
+                showClearCoverCacheDialog = false
+                viewModel.clearCoverCache { result ->
+                    Toast.makeText(
+                        context,
+                        if (result.fullyCleared) coverCacheClearedMessage else coverCachePartiallyClearedMessage,
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             },
-            dismissButton = {
-                TextButton(onClick = { showClearCoverCacheDialog = false }) {
-                    Text(stringResource(android.R.string.cancel))
-                }
-            }
+            onDismissRequest = { showClearCoverCacheDialog = false }
         )
     }
 
     if (showResetCustomCoversDialog) {
-        AlertDialog(
-            onDismissRequest = { showResetCustomCoversDialog = false },
-            icon = {
-                Icon(
-                    imageVector = Icons.Rounded.DeleteOutline,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary
-                )
-            },
-            title = { Text(stringResource(R.string.settings_reset_custom_covers_confirm_title)) },
-            text = { Text(stringResource(R.string.settings_reset_custom_covers_confirm_body)) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        showResetCustomCoversDialog = false
-                        viewModel.resetCustomCovers { result ->
-                            Toast.makeText(
-                                context,
-                                if (result) customCoversResetMessage else customCoversResetFailedMessage,
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        }
-                    }
-                ) {
-                    Text(stringResource(R.string.settings_reset_custom_covers_action))
+        com.sbro.emucorea.ui.common.DestructiveConfirmDialog(
+            title = stringResource(R.string.settings_reset_custom_covers_confirm_title),
+            message = stringResource(R.string.settings_reset_custom_covers_confirm_body),
+            confirmLabel = stringResource(R.string.settings_reset_custom_covers_action),
+            icon = Icons.Rounded.DeleteOutline,
+            onConfirm = {
+                showResetCustomCoversDialog = false
+                viewModel.resetCustomCovers { result ->
+                    Toast.makeText(
+                        context,
+                        if (result) customCoversResetMessage else customCoversResetFailedMessage,
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             },
-            dismissButton = {
-                TextButton(onClick = { showResetCustomCoversDialog = false }) {
-                    Text(stringResource(android.R.string.cancel))
-                }
-            }
+            onDismissRequest = { showResetCustomCoversDialog = false }
         )
     }
 
