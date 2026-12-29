@@ -123,6 +123,8 @@ import com.sbro.emucorea.ui.common.tvFocusGroup
 import com.sbro.emucorea.ui.common.appStatusBarTopPadding
 import com.sbro.emucorea.ui.common.appScreenTopPadding
 import com.sbro.emucorea.ui.theme.ScreenHorizontalPadding
+import com.sbro.emucorea.ui.theme.GlassSurface
+import com.sbro.emucorea.ui.theme.GlassTintBlue
 import com.sbro.emucorea.ui.theme.neon.neonShape
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -678,12 +680,16 @@ private fun MetaChip(
     text: String,
     tint: Color = MaterialTheme.colorScheme.primary
 ) {
-    Surface(
+    GlassSurface(
         shape = neonShape(999.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+        tint = tint,
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+        elevation = 2.dp
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
@@ -704,13 +710,14 @@ private fun MetaChip(
 
 @Composable
 private fun GenreChip(text: String) {
-    Surface(
+    GlassSurface(
         shape = neonShape(999.dp),
-        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
+        tint = MaterialTheme.colorScheme.primary,
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+        elevation = 2.dp
     ) {
         Text(
             text = text,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.primary
         )
@@ -733,7 +740,7 @@ private fun ExpandableInfoSection(
     val interactionSource = remember { MutableInteractionSource() }
     val shape = neonShape(16.dp)
 
-    Surface(
+    GlassSurface(
         modifier = Modifier
             .fillMaxWidth()
             .then(
@@ -756,11 +763,12 @@ private fun ExpandableInfoSection(
                 )
             ),
         shape = shape,
-        color = MaterialTheme.colorScheme.surface,
-        tonalElevation = 1.dp
+        tint = GlassTintBlue,
+        contentPadding = PaddingValues(16.dp),
+        elevation = 4.dp
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Text(
@@ -792,18 +800,17 @@ private fun DetailSourceCard(
     text: String,
     modifier: Modifier = Modifier
 ) {
-    Surface(
+    GlassSurface(
         modifier = modifier.fillMaxWidth(),
         shape = neonShape(16.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.42f),
-        tonalElevation = 0.dp,
-        shadowElevation = 0.dp
+        tint = GlassTintBlue,
+        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
+        elevation = 2.dp
     ) {
         Text(
             text = text,
             style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
