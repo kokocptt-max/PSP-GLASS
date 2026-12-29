@@ -223,20 +223,28 @@ fun GameDetailScreen(
                     .padding(horizontal = horizontalInset),
                 contentAlignment = Alignment.Center
             ) {
-                Box(
+                GlassSurface(
                     modifier = Modifier
                         .fillMaxWidth(if (isLandscape) 0.4f else 1f)
                         .widthIn(max = heroMaxWidth)
-                        .aspectRatio(2f / 3f)
-                        .clip(neonShape(28.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f))
+                        .aspectRatio(2f / 3f),
+                    shape = neonShape(28.dp),
+                    contentPadding = PaddingValues(2.dp),
+                    elevation = 8.dp
                 ) {
-                    GameCoverArt(
-                        coverPath = heroImage,
-                        fallbackTitle = title,
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.FillHeight
-                    )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .clip(neonShape(26.dp))
+                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f))
+                    ) {
+                        GameCoverArt(
+                            coverPath = heroImage,
+                            fallbackTitle = title,
+                            modifier = Modifier.fillMaxSize(),
+                            contentScale = ContentScale.FillHeight
+                        )
+                    }
                 }
             }
 
