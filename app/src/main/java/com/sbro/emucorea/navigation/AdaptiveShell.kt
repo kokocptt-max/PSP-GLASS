@@ -1102,6 +1102,52 @@ private fun ShellItem(
             onClick = onClick
         )
 
+    @Composable
+    fun ItemContent() {
+        Row(
+            modifier = Modifier
+                .clip(shape)
+                .padding(
+                    horizontal = if (style == DrawerVisualStyle.COMPACT) 12.dp else 16.dp,
+                    vertical = when (style) {
+                        DrawerVisualStyle.COMPACT -> 10.dp
+                        DrawerVisualStyle.CONSOLE -> 16.dp
+                        else -> 12.dp
+                    }
+                ),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = when {
+                    destructive -> MaterialTheme.colorScheme.error
+                    selected -> MaterialTheme.colorScheme.primary
+                    else -> MaterialTheme.colorScheme.onSurfaceVariant
+                },
+                modifier = Modifier.size(if (style == DrawerVisualStyle.CONSOLE) 22.dp else 20.dp)
+            )
+            Text(
+                text = label,
+                style = when (style) {
+                    DrawerVisualStyle.COMPACT -> MaterialTheme.typography.labelLarge
+                    DrawerVisualStyle.CONSOLE -> MaterialTheme.typography.titleMedium
+                    else -> MaterialTheme.typography.titleSmall
+                },
+                color = when {
+                    destructive -> MaterialTheme.colorScheme.error
+                    selected -> MaterialTheme.colorScheme.primary
+                    else -> MaterialTheme.colorScheme.onSurface
+                },
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(start = 12.dp)
+            )
+        }
+    }
+
     if (style == DrawerVisualStyle.GLASS) {
         GlassSurface(
             modifier = itemModifier,
@@ -1111,49 +1157,7 @@ private fun ShellItem(
             elevation = if (selected) 5.dp else 2.dp,
             contentAlignment = Alignment.CenterStart
         ) {
-    
-                modifier = Modifier
-                    .clip(shape)
-                    .padding(
-                        horizontal = if (style == DrawerVisualStyle.COMPACT) 12.dp else 16.dp,
-                        vertical = when (style) {
-                            DrawerVisualStyle.COMPACT -> 10.dp
-                            DrawerVisualStyle.CONSOLE -> 16.dp
-                            else -> 12.dp
-                        }
-                    ),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = when {
-                        destructive -> MaterialTheme.colorScheme.error
-                        selected -> MaterialTheme.colorScheme.primary
-                        else -> MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-                    modifier = Modifier.size(if (style == DrawerVisualStyle.CONSOLE) 22.dp else 20.dp)
-                )
-                Text(
-                    text = label,
-                    style = when (style) {
-                        DrawerVisualStyle.COMPACT -> MaterialTheme.typography.labelLarge
-                        DrawerVisualStyle.CONSOLE -> MaterialTheme.typography.titleMedium
-                        else -> MaterialTheme.typography.titleSmall
-                    },
-                    color = when {
-                        destructive -> MaterialTheme.colorScheme.error
-                        selected -> MaterialTheme.colorScheme.primary
-                        else -> MaterialTheme.colorScheme.onSurface
-                    },
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(start = 12.dp)
-                )
-            }
-        }
+            ItemContent()
         }
     } else {
         Surface(
@@ -1167,49 +1171,7 @@ private fun ShellItem(
             },
             border = cardOutline()
         ) {
-    
-                modifier = Modifier
-                    .clip(shape)
-                    .padding(
-                        horizontal = if (style == DrawerVisualStyle.COMPACT) 12.dp else 16.dp,
-                        vertical = when (style) {
-                            DrawerVisualStyle.COMPACT -> 10.dp
-                            DrawerVisualStyle.CONSOLE -> 16.dp
-                            else -> 12.dp
-                        }
-                    ),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = when {
-                        destructive -> MaterialTheme.colorScheme.error
-                        selected -> MaterialTheme.colorScheme.primary
-                        else -> MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-                    modifier = Modifier.size(if (style == DrawerVisualStyle.CONSOLE) 22.dp else 20.dp)
-                )
-                Text(
-                    text = label,
-                    style = when (style) {
-                        DrawerVisualStyle.COMPACT -> MaterialTheme.typography.labelLarge
-                        DrawerVisualStyle.CONSOLE -> MaterialTheme.typography.titleMedium
-                        else -> MaterialTheme.typography.titleSmall
-                    },
-                    color = when {
-                        destructive -> MaterialTheme.colorScheme.error
-                        selected -> MaterialTheme.colorScheme.primary
-                        else -> MaterialTheme.colorScheme.onSurface
-                    },
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(start = 12.dp)
-                )
-            }
-        }
+            ItemContent()
         }
     }
 }
