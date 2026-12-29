@@ -1153,16 +1153,27 @@ private fun SettingsTabRow(
     onSelected: (SettingsTab) -> Unit,
     selectedTabFocusRequester: FocusRequester
 ) {
-    ScrollableFilterTabRow(
-        tabs = tabs,
-        selectedTab = selectedTab,
-        onSelected = onSelected,
-        key = SettingsTab::name,
-        label = SettingsTab::label,
-        icon = SettingsTab::icon,
-        selectedTabFocusRequester = selectedTabFocusRequester,
-        verticalPadding = 0.dp
-    )
+    GlassSurface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = ScreenHorizontalPadding),
+        shape = neonShape(18.dp),
+        tint = GlassTintBlue,
+        contentPadding = PaddingValues(0.dp),
+        elevation = 3.dp
+    ) {
+        ScrollableFilterTabRow(
+            tabs = tabs,
+            selectedTab = selectedTab,
+            onSelected = onSelected,
+            key = SettingsTab::name,
+            label = SettingsTab::label,
+            icon = SettingsTab::icon,
+            selectedTabFocusRequester = selectedTabFocusRequester,
+            horizontalContentPadding = 12.dp,
+            verticalPadding = 4.dp
+        )
+    }
 }
 
 @Composable
