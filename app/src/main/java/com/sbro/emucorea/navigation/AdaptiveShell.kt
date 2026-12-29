@@ -512,7 +512,7 @@ private fun CompactAdaptiveShell(
                         DrawerVisualStyle.CLASSIC -> neonShapeCorners(topEnd = 30.dp, bottomEnd = 30.dp)
                     },
                     drawerContainerColor = when (drawerVisualStyle) {
-                        DrawerVisualStyle.GLASS -> MaterialTheme.colorScheme.surface.copy(alpha = 0.88f)
+                        DrawerVisualStyle.GLASS -> MaterialTheme.colorScheme.surface.copy(alpha = 0f)
                         DrawerVisualStyle.CONSOLE -> MaterialTheme.colorScheme.surfaceContainerLowest
                         else -> MaterialTheme.colorScheme.surface
                     },
@@ -546,7 +546,7 @@ private fun CompactAdaptiveShell(
                         onNavigatePlayTime = onNavigatePlayTime,
                         onLaunchGame = onLaunchGame,
                         selectedItemFocusRequester = selectedDrawerItemFocusRequester,
-                        wrapInSurface = false,
+                        wrapInSurface = drawerVisualStyle == DrawerVisualStyle.GLASS,
                         topInset = statusPadding,
                         scrollState = drawerScrollState,
                         onCloseDrawer = { drawerState.close() }
