@@ -261,6 +261,8 @@ import com.sbro.emucorea.ui.customization.HomeBackgroundMedia
 import com.sbro.emucorea.ui.home.calculateHomeGridColumnCount
 import com.sbro.emucorea.ui.profile.CloudProfilesDialog
 import com.sbro.emucorea.ui.theme.ScreenHorizontalPadding
+import com.sbro.emucorea.ui.theme.GlassSurface
+import com.sbro.emucorea.ui.theme.GlassTintBlue
 import com.sbro.emucorea.ui.theme.ThemeMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -1059,7 +1061,7 @@ private fun SettingsCompactTopBar(
     onCloseSearch: () -> Unit,
     onSearchQueryChange: (String) -> Unit
 ) {
-    HeaderSurface(
+    GlassSurface(
         modifier = Modifier
             .fillMaxWidth()
             .padding(
@@ -1069,13 +1071,9 @@ private fun SettingsCompactTopBar(
                 bottom = 4.dp
             ),
         shape = neonShape(24.dp),
-        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.78f),
-        tonalElevation = 1.dp,
-        shadowElevation = 0.dp,
-        border = BorderStroke(
-            1.dp,
-            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.62f)
-        )
+        tint = GlassTintBlue,
+        contentPadding = PaddingValues(0.dp),
+        elevation = 5.dp
     ) {
         Row(
             modifier = Modifier
