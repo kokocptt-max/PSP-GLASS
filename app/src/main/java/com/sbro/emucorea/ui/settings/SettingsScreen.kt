@@ -36,7 +36,6 @@ import com.sbro.emucorea.ui.common.FadingLazyRow
 import com.sbro.emucorea.ui.common.dialogCutoutPadding
 import com.sbro.emucorea.ui.emulation.rememberSecondaryDisplay
 import androidx.compose.material.icons.rounded.OndemandVideo
-import com.sbro.emucorea.ui.theme.style.HeaderSurface
 import androidx.compose.ui.platform.LocalConfiguration
 import com.sbro.emucorea.data.theme.InstalledThemePackage
 import com.sbro.emucorea.ui.theme.LocalThemeExtras
