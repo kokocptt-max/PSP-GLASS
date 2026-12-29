@@ -232,6 +232,8 @@ import com.sbro.emucorea.data.TouchControlPressEffect
 import com.sbro.emucorea.ui.common.EmulationSideArtworkOverlay
 import com.sbro.emucorea.ui.common.EmulationSideArtworkThumbnail
 import com.sbro.emucorea.ui.common.EmulatorDataLocationDialog
+import com.sbro.emucorea.ui.theme.GlassSurface
+import com.sbro.emucorea.ui.theme.GlassTintBlue
 import com.sbro.emucorea.ui.common.GameCoverAspectRatio
 import com.sbro.emucorea.ui.common.NavigationBackButton
 import com.sbro.emucorea.ui.common.ProvideGamepadShoulderActions
@@ -896,18 +898,16 @@ fun SettingsScreen(
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            Surface(
+            GlassSurface(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable {
                         includeSaveStatesInBackup = !includeSaveStatesInBackup
                     },
                 shape = neonShape(18.dp),
-                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.26f),
-                border = BorderStroke(
-                    1.dp,
-                    MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)
-                )
+                tint = GlassTintBlue,
+                contentPadding = PaddingValues(0.dp),
+                elevation = 3.dp
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 13.dp),
