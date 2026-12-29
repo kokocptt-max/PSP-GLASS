@@ -3,10 +3,10 @@
 
 package com.sbro.emucorea.ui.common
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,7 +19,6 @@ import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.SdStorage
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import com.sbro.emucorea.ui.theme.style.Surface
 import androidx.compose.material3.Text
 import com.sbro.emucorea.ui.theme.style.TextButton
 import androidx.compose.runtime.Composable
@@ -33,6 +32,8 @@ import androidx.compose.ui.unit.dp
 import com.sbro.emucorea.R
 import com.sbro.emucorea.core.EmulatorDataLocation
 import com.sbro.emucorea.ui.theme.neon.neonShape
+import com.sbro.emucorea.ui.theme.GlassSurface
+import com.sbro.emucorea.ui.theme.GlassTintBlue
 
 @Composable
 fun EmulatorDataLocationDialog(
@@ -103,7 +104,7 @@ private fun EmulatorDataLocationOption(
     }
     val contentAlpha = if (enabled) 1f else 0.52f
 
-    Surface(
+    GlassSurface(
         modifier = modifier
             .fillMaxWidth()
             .focusFrame(shape, outlined = selected)
@@ -114,12 +115,9 @@ private fun EmulatorDataLocationOption(
                 onClick = onClick
             ),
         shape = shape,
-        color = if (selected) {
-            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.62f)
-        } else {
-            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.56f)
-        },
-        border = BorderStroke(if (selected) 2.dp else 1.dp, borderColor)
+        tint = if (selected) MaterialTheme.colorScheme.primary else GlassTintBlue.copy(alpha = contentAlpha),
+        contentPadding = PaddingValues(0.dp),
+        elevation = if (!enabled) 1.dp else if (selected) 6.dp else 3.dp
     ) {
         Row(
             modifier = Modifier.padding(14.dp),
