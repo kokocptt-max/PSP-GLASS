@@ -21,6 +21,7 @@ import com.sbro.emucorea.ui.common.focusFrame
 import com.sbro.emucorea.ui.common.focusSilhouette
 import com.sbro.emucorea.ui.theme.style.DropdownMenuItem
 import com.sbro.emucorea.ui.theme.GlassSurface
+import com.sbro.emucorea.ui.theme.GlassEdgeBright
 import com.sbro.emucorea.ui.theme.GlassEdgeDim
 import com.sbro.emucorea.ui.theme.GlassPanelMiddle
 import com.sbro.emucorea.ui.theme.GlassTintBlue
@@ -124,6 +125,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import com.sbro.emucorea.ui.common.isGenerated3dCover
@@ -1667,7 +1669,16 @@ private fun RecentGameCard(
                     onLongClick = { showMenu = true }
                 ),
             shape = coverShape,
-            border = if (is3dCover) null else cardOutline(),
+            border = if (is3dCover) null else BorderStroke(
+                1.dp,
+                Brush.linearGradient(
+                    colors = listOf(
+                        GlassEdgeBright.copy(alpha = 0.78f),
+                        GlassTintBlue.copy(alpha = 0.34f),
+                        GlassEdgeDim.copy(alpha = 0.28f)
+                    )
+                )
+            ),
             color = if (is3dCover) Color.Transparent else MaterialTheme.colorScheme.surface,
             tonalElevation = 0.dp,
             shadowElevation = 0.dp
@@ -1780,12 +1791,16 @@ private fun GameCard(
     } else {
         (coverAspectRatio ?: GameCoverAspectRatio).coerceIn(0.62f, 1.0f)
     }
-    val isLightTheme = MaterialTheme.colorScheme.background.luminance() > 0.5f
-    val gridCardBorder = if (isLightTheme) {
-        BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.34f))
-    } else {
-        null
-    }
+    val gridCardBorder = BorderStroke(
+        1.dp,
+        Brush.linearGradient(
+            colors = listOf(
+                GlassEdgeBright.copy(alpha = 0.78f),
+                GlassTintBlue.copy(alpha = 0.34f),
+                GlassEdgeDim.copy(alpha = 0.28f)
+            )
+        )
+    )
 
     Box(modifier = modifier.fillMaxWidth()) {
         Surface(
