@@ -65,6 +65,8 @@ import androidx.compose.ui.window.DialogProperties
 import com.sbro.emucorea.R
 import com.sbro.emucorea.core.LocalTvUiEnvironment
 import com.sbro.emucorea.ui.theme.neon.neonShape
+import com.sbro.emucorea.ui.theme.GlassSurface
+import com.sbro.emucorea.ui.theme.GlassTintBlue
 
 /**
  * A setting's title with its help dot. The dot always sits right after the title's last word, on the same line,
@@ -535,17 +537,16 @@ private fun StyledDialogScaffold(
                 ),
             contentAlignment = Alignment.Center
         ) {
-            Surface(
-                // fillMaxWidth() fixes the width, so a widthIn(max) after it never applied and every
-                // dialog stretched to the window fraction. Resolve min(fraction of window, max) instead.
-                // The cap is taken from the space left after the cutout and the margins, not the whole
-                // window: in landscape the cutout inset would otherwise push the card off-centre.
+            GlassSurface(
+                // Keep the measured dialog bounds and tap handling unchanged; only its visual material changes.
                 modifier = modifier
                     .width(minOf(maxWidth * dialogWidthFraction, dialogMaxWidth))
                     // Taps on the card itself must not reach the dismiss handler behind it.
                     .pointerInput(Unit) { detectTapGestures { } },
                 shape = shape,
-                color = containerColor
+                tint = if (containerColor == MaterialTheme.colorScheme.surface) GlassTintBlue else containerColor,
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
+                elevation = 14.dp
             ) {
                 Column(
                     modifier = Modifier
