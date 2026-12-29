@@ -206,14 +206,12 @@ fun SettingHelpButton(
                 TvHelpActions(onResetToDefault) { showDialog.value = false }
                 return@SettingsStyledDialog
             }
-            Surface(
+            GlassSurface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = neonShape(18.dp),
-                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.26f),
-                border = BorderStroke(
-                    1.dp,
-                    MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)
-                )
+                tint = GlassTintBlue,
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
+                elevation = 3.dp
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 13.dp),
