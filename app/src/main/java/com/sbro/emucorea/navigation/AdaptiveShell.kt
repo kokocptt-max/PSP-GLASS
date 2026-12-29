@@ -1002,32 +1002,44 @@ private fun SideNavigation(
 
     CompositionLocalProvider(LocalDrawerVisualStyle provides drawerVisualStyle) {
         if (wrapInSurface) {
-            Surface(
-                // Beside the page, so only sideways: up and down from the page must not end up here.
-                modifier = Modifier
-                    .fillMaxHeight()
-                    .focusProperties {
-                        onEnter = {
-                            if (requestedFocusDirection == FocusDirection.Up || requestedFocusDirection == FocusDirection.Down) {
-                                cancelFocusChange()
-                            }
+            val drawerModifier = Modifier
+                .fillMaxHeight()
+                .focusProperties {
+                    onEnter = {
+                        if (requestedFocusDirection == FocusDirection.Up || requestedFocusDirection == FocusDirection.Down) {
+                            cancelFocusChange()
                         }
                     }
-                    .focusGroup(),
-                shape = when (drawerVisualStyle) {
-                    DrawerVisualStyle.COMPACT -> neonShape(14.dp)
-                    DrawerVisualStyle.GLASS -> neonShape(36.dp)
-                    DrawerVisualStyle.CONSOLE -> neonShape(8.dp)
-                    DrawerVisualStyle.CLASSIC -> neonShape(30.dp)
-                },
-                color = when (drawerVisualStyle) {
-                    DrawerVisualStyle.GLASS -> MaterialTheme.colorScheme.surface.copy(alpha = 0.86f)
-                    DrawerVisualStyle.CONSOLE -> MaterialTheme.colorScheme.surfaceContainerLowest
-                    else -> MaterialTheme.colorScheme.surface
-                },
-                tonalElevation = if (drawerVisualStyle == DrawerVisualStyle.COMPACT) 0.dp else 2.dp
-            ) {
-                content()
+                }
+                .focusGroup()
+            val drawerShape = when (drawerVisualStyle) {
+                DrawerVisualStyle.COMPACT -> neonShape(14.dp)
+                DrawerVisualStyle.GLASS -> neonShape(36.dp)
+                DrawerVisualStyle.CONSOLE -> neonShape(8.dp)
+                DrawerVisualStyle.CLASSIC -> neonShape(30.dp)
+            }
+            if (drawerVisualStyle == DrawerVisualStyle.GLASS) {
+                GlassSurface(
+                    modifier = drawerModifier,
+                    shape = drawerShape,
+                    tint = GlassTintBlue,
+                    contentPadding = PaddingValues(0.dp),
+                    elevation = 8.dp
+                ) {
+                    content()
+                }
+            } else {
+                Surface(
+                    modifier = drawerModifier,
+                    shape = drawerShape,
+                    color = when (drawerVisualStyle) {
+                        DrawerVisualStyle.CONSOLE -> MaterialTheme.colorScheme.surfaceContainerLowest
+                        else -> MaterialTheme.colorScheme.surface
+                    },
+                    tonalElevation = if (drawerVisualStyle == DrawerVisualStyle.COMPACT) 0.dp else 2.dp
+                ) {
+                    content()
+                }
             }
         } else {
             content()
