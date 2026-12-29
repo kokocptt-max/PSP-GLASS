@@ -280,6 +280,8 @@ import com.sbro.emucorea.ui.theme.neon.NeonCrtOverlay
 import com.sbro.emucorea.ui.theme.neon.neonChipShape
 import com.sbro.emucorea.ui.theme.neon.neonShape
 import com.sbro.emucorea.ui.theme.neon.neonShapeCorners
+import com.sbro.emucorea.ui.theme.GlassSurface
+import com.sbro.emucorea.ui.theme.GlassTintBlue
 
 private val DISC_SWAP_MIME_TYPES = arrayOf(
     "application/octet-stream",
@@ -5191,15 +5193,7 @@ private fun EmulationMenuRailButton(
         animationSpec = tween(durationMillis = 220),
         label = "emulation_menu_rail_icon_scale"
     )
-    val border = BorderStroke(
-        1.dp,
-        when {
-            isDestructive -> MaterialTheme.colorScheme.error.copy(alpha = 0.22f)
-            selected -> MaterialTheme.colorScheme.primary.copy(alpha = 0.30f)
-            else -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.52f)
-        }
-    )
-    Surface(
+    GlassSurface(
         modifier = modifier
             .focusFrame(shape)
             .clickable(
@@ -5211,16 +5205,16 @@ private fun EmulationMenuRailButton(
                 }
             ),
         shape = shape,
-        color = when {
+        tint = when {
             isDestructive -> MaterialTheme.colorScheme.error.copy(alpha = 0.12f)
-            selected -> MaterialTheme.colorScheme.primaryContainer
-            else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.32f)
+            selected -> MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
+            else -> GlassTintBlue
         },
-        border = border
+        contentPadding = PaddingValues(0.dp),
+        elevation = if (selected) 6.dp else 3.dp
     ) {
         Box(
-            modifier = Modifier
-                .size(52.dp),
+            modifier = Modifier.size(52.dp),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -5228,7 +5222,7 @@ private fun EmulationMenuRailButton(
                 contentDescription = contentDescription,
                 tint = when {
                     isDestructive -> MaterialTheme.colorScheme.error
-                    selected -> MaterialTheme.colorScheme.onPrimaryContainer
+                    selected -> MaterialTheme.colorScheme.primary
                     else -> MaterialTheme.colorScheme.onSurfaceVariant
                 },
                 modifier = Modifier
