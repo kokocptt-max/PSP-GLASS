@@ -20,7 +20,7 @@ import com.sbro.emucorea.ui.common.cardOutline
 import com.sbro.emucorea.ui.common.focusFrame
 import com.sbro.emucorea.ui.common.focusSilhouette
 import com.sbro.emucorea.ui.theme.style.DropdownMenuItem
-import com.sbro.emucorea.ui.theme.style.HeaderSurface
+import com.sbro.emucorea.ui.theme.GlassSurface
 import com.sbro.emucorea.ui.theme.LiveThemeBackground
 import com.sbro.emucorea.ui.theme.LocalThemeExtras
 import com.sbro.emucorea.ui.xmb.XmbScreen
@@ -1066,7 +1066,7 @@ private fun HomeHeader(
         else -> stringResource(R.string.home_view_list)
     }
 
-    HeaderSurface(
+    GlassSurface(
         modifier = Modifier
             .fillMaxWidth()
             .padding(
@@ -1076,12 +1076,8 @@ private fun HomeHeader(
                 bottom = sectionTopSpacing
             ),
         shape = neonShape(24.dp),
-        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.78f),
-        border = BorderStroke(
-            width = 1.dp,
-            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.62f)
-        ),
-        tonalElevation = 1.dp
+        contentPadding = PaddingValues(0.dp),
+        elevation = 8.dp
     ) {
         Row(
             modifier = Modifier
@@ -1341,10 +1337,10 @@ private fun HomeSearchField(
         singleLine = true,
         shape = neonShape(20.dp),
         colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f),
-            unfocusedBorderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
-            focusedContainerColor = MaterialTheme.colorScheme.surface,
-            unfocusedContainerColor = MaterialTheme.colorScheme.surface
+            focusedBorderColor = GlassTintBlue.copy(alpha = 0.72f),
+            unfocusedBorderColor = GlassEdgeDim.copy(alpha = 0.42f),
+            focusedContainerColor = GlassPanelMiddle.copy(alpha = 0.44f),
+            unfocusedContainerColor = GlassPanelMiddle.copy(alpha = 0.32f)
         )
     )
 }
@@ -1903,7 +1899,7 @@ private fun GameListCard(
     val is3dCover = isGenerated3dCover(game.coverArtPath) || game.isPs1Game()
 
     Box(modifier = modifier.fillMaxWidth()) {
-        Surface(
+        GlassSurface(
         modifier = focusModifier
             .fillMaxWidth()
             .graphicsLayer(scaleX = scale, scaleY = scale)
@@ -1916,15 +1912,12 @@ private fun GameListCard(
                 onLongClick = { showMenu = true }
             ),
         shape = neonShape(16.dp),
-        border = cardOutline(),
-        color = MaterialTheme.colorScheme.surface,
-        tonalElevation = 0.dp,
-        shadowElevation = 0.dp
+        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 9.dp),
+        elevation = 7.dp,
+        contentAlignment = Alignment.TopStart
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 10.dp, vertical = 9.dp),
+            modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.Top
         ) {
