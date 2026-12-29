@@ -14,6 +14,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -113,6 +114,8 @@ import com.sbro.emucorea.tv.rememberTvFilesMenuItem
 import com.sbro.emucorea.ui.common.ProvideGamepadMenuAction
 import com.sbro.emucorea.ui.common.rememberDebouncedClick
 import com.sbro.emucorea.ui.common.appStatusBarTopPadding
+import com.sbro.emucorea.ui.theme.GlassSurface
+import com.sbro.emucorea.ui.theme.GlassTintBlue
 import com.sbro.emucorea.ui.theme.neon.neonShape
 import com.sbro.emucorea.ui.theme.neon.neonShapeCorners
 import kotlinx.coroutines.delay
@@ -1089,68 +1092,124 @@ private fun ShellItem(
     val style = LocalDrawerVisualStyle.current
     val shape = drawerItemShape(style)
     val interactionSource = remember { MutableInteractionSource() }
-    Surface(
-        modifier = modifier
-            .fillMaxWidth()
-            .activateDrawerItemOnGamepad(onClick)
-            .focusFrame(shape)
-            .clickable(
-                interactionSource = interactionSource,
-                indication = null,
-                onClick = onClick
-            ),
-        shape = shape,
-        color = when {
-            selected && style == DrawerVisualStyle.CONSOLE -> MaterialTheme.colorScheme.primaryContainer
-            selected -> MaterialTheme.colorScheme.primary.copy(alpha = if (style == DrawerVisualStyle.GLASS) 0.22f else 0.16f)
-            style == DrawerVisualStyle.COMPACT -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.06f)
-            style == DrawerVisualStyle.GLASS -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.26f)
-            style == DrawerVisualStyle.CONSOLE -> MaterialTheme.colorScheme.surfaceContainerHigh
-            else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.18f)
-        },
-        border = cardOutline()
-    ) {
-        Row(
-            modifier = Modifier
-                .clip(shape)
-                .padding(
-                    horizontal = if (style == DrawerVisualStyle.COMPACT) 12.dp else 16.dp,
-                    vertical = when (style) {
-                        DrawerVisualStyle.COMPACT -> 10.dp
-                        DrawerVisualStyle.CONSOLE -> 16.dp
-                        else -> 12.dp
-                    }
-                ),
-            verticalAlignment = Alignment.CenterVertically
+    val itemModifier = modifier
+        .fillMaxWidth()
+        .activateDrawerItemOnGamepad(onClick)
+        .focusFrame(shape)
+        .clickable(
+            interactionSource = interactionSource,
+            indication = null,
+            onClick = onClick
+        )
+
+    if (style == DrawerVisualStyle.GLASS) {
+        GlassSurface(
+            modifier = itemModifier,
+            shape = shape,
+            tint = if (selected) MaterialTheme.colorScheme.primary else GlassTintBlue,
+            contentPadding = PaddingValues(0.dp),
+            elevation = if (selected) 5.dp else 2.dp,
+            contentAlignment = Alignment.CenterStart
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = when {
-                    destructive -> MaterialTheme.colorScheme.error
-                    selected -> MaterialTheme.colorScheme.primary
-                    else -> MaterialTheme.colorScheme.onSurfaceVariant
-                },
-                modifier = Modifier.size(if (style == DrawerVisualStyle.CONSOLE) 22.dp else 20.dp)
-            )
-            Text(
-                text = label,
-                style = when (style) {
-                    DrawerVisualStyle.COMPACT -> MaterialTheme.typography.labelLarge
-                    DrawerVisualStyle.CONSOLE -> MaterialTheme.typography.titleMedium
-                    else -> MaterialTheme.typography.titleSmall
-                },
-                color = when {
-                    destructive -> MaterialTheme.colorScheme.error
-                    selected -> MaterialTheme.colorScheme.primary
-                    else -> MaterialTheme.colorScheme.onSurface
-                },
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+    
                 modifier = Modifier
-                    .weight(1f)
-                    .padding(start = 12.dp)
-            )
+                    .clip(shape)
+                    .padding(
+                        horizontal = if (style == DrawerVisualStyle.COMPACT) 12.dp else 16.dp,
+                        vertical = when (style) {
+                            DrawerVisualStyle.COMPACT -> 10.dp
+                            DrawerVisualStyle.CONSOLE -> 16.dp
+                            else -> 12.dp
+                        }
+                    ),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = when {
+                        destructive -> MaterialTheme.colorScheme.error
+                        selected -> MaterialTheme.colorScheme.primary
+                        else -> MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                    modifier = Modifier.size(if (style == DrawerVisualStyle.CONSOLE) 22.dp else 20.dp)
+                )
+                Text(
+                    text = label,
+                    style = when (style) {
+                        DrawerVisualStyle.COMPACT -> MaterialTheme.typography.labelLarge
+                        DrawerVisualStyle.CONSOLE -> MaterialTheme.typography.titleMedium
+                        else -> MaterialTheme.typography.titleSmall
+                    },
+                    color = when {
+                        destructive -> MaterialTheme.colorScheme.error
+                        selected -> MaterialTheme.colorScheme.primary
+                        else -> MaterialTheme.colorScheme.onSurface
+                    },
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(start = 12.dp)
+                )
+            }
+        }
+        }
+    } else {
+        Surface(
+            modifier = itemModifier,
+            shape = shape,
+            color = when {
+                selected && style == DrawerVisualStyle.CONSOLE -> MaterialTheme.colorScheme.primaryContainer
+                style == DrawerVisualStyle.COMPACT -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.06f)
+                style == DrawerVisualStyle.CONSOLE -> MaterialTheme.colorScheme.surfaceContainerHigh
+                else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.18f)
+            },
+            border = cardOutline()
+        ) {
+    
+                modifier = Modifier
+                    .clip(shape)
+                    .padding(
+                        horizontal = if (style == DrawerVisualStyle.COMPACT) 12.dp else 16.dp,
+                        vertical = when (style) {
+                            DrawerVisualStyle.COMPACT -> 10.dp
+                            DrawerVisualStyle.CONSOLE -> 16.dp
+                            else -> 12.dp
+                        }
+                    ),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = when {
+                        destructive -> MaterialTheme.colorScheme.error
+                        selected -> MaterialTheme.colorScheme.primary
+                        else -> MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                    modifier = Modifier.size(if (style == DrawerVisualStyle.CONSOLE) 22.dp else 20.dp)
+                )
+                Text(
+                    text = label,
+                    style = when (style) {
+                        DrawerVisualStyle.COMPACT -> MaterialTheme.typography.labelLarge
+                        DrawerVisualStyle.CONSOLE -> MaterialTheme.typography.titleMedium
+                        else -> MaterialTheme.typography.titleSmall
+                    },
+                    color = when {
+                        destructive -> MaterialTheme.colorScheme.error
+                        selected -> MaterialTheme.colorScheme.primary
+                        else -> MaterialTheme.colorScheme.onSurface
+                    },
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(start = 12.dp)
+                )
+            }
+        }
         }
     }
 }
