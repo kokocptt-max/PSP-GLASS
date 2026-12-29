@@ -4,6 +4,16 @@
 package com.sbro.emucorea.ui.theme
 
 import androidx.compose.ui.graphics.Color
+
+// Liquid Glass foundation palette: cool blue-white reflections over deep graphite.
+val GlassPanelTop = Color(0xF02B3748)
+val GlassPanelMiddle = Color(0xE61A2636)
+val GlassPanelBottom = Color(0xE6101825)
+val GlassEdgeBright = Color(0xFFEAF5FF)
+val GlassEdgeDim = Color(0xFF7896B8)
+val GlassTintBlue = Color(0xFF8CCBFF)
+val GlassTintViolet = Color(0xFFB8A9FF)
+val GlassSpecular = Color(0x66FFFFFF)
 val DarkBackground = Color(0xFF0A0A0D)
 val DarkSurface = Color(0xFF141418)
 val DarkSurfaceVariant = Color(0xFF1E1E24)
