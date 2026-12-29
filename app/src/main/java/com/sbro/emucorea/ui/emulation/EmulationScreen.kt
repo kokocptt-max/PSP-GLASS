@@ -4866,11 +4866,12 @@ private fun GameMenuContentSurface(
     lazyListState: LazyListState? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Surface(
+    GlassSurface(
         modifier = modifier.themePattern(shape),
         shape = shape,
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
+        tint = GlassTintBlue,
+        contentPadding = PaddingValues(0.dp),
+        elevation = 10.dp
     ) {
         GameMenuContentColumn(
             scrollState = scrollState,
@@ -4935,16 +4936,13 @@ private fun GameMenuVerticalNavigation(
     onClose: () -> Unit
 ) {
     val railShape = if (inPanel) neonShapeCorners(topStart = 24.dp, bottomStart = 24.dp) else neonShape(24.dp)
-    Surface(
+    GlassSurface(
         // Inside the dashboard panel (with labels) the panel's own pattern already covers the rail.
         modifier = if (inPanel) modifier else modifier.themePattern(railShape),
         shape = railShape,
-        color = if (inPanel) {
-            MaterialTheme.colorScheme.surfaceContainerLow
-        } else {
-            MaterialTheme.colorScheme.surface
-        },
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.48f))
+        tint = if (inPanel) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f) else GlassTintBlue,
+        contentPadding = PaddingValues(0.dp),
+        elevation = 6.dp
     ) {
         val railScrollState = rememberScrollState()
         Column(
@@ -5094,25 +5092,19 @@ private fun GameMenuNavigationTile(
     val resolvedLabel = label ?: tab?.let { gameMenuTabLabel(it) }.orEmpty()
     val shape = neonShape(if (iconOnly) 14.dp else 16.dp)
     val interactionSource = remember { MutableInteractionSource() }
-    Surface(
+    GlassSurface(
         modifier = modifier
             .then(if (fillWidth) Modifier.fillMaxWidth() else Modifier)
             .focusFrame(shape)
             .clickable(interactionSource = interactionSource, indication = null, onClick = onClick),
         shape = shape,
-        color = when {
+        tint = when {
             destructive -> MaterialTheme.colorScheme.error.copy(alpha = 0.12f)
-            selected -> MaterialTheme.colorScheme.primaryContainer
-            else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.26f)
+            selected -> MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
+            else -> GlassTintBlue
         },
-        border = BorderStroke(
-            1.dp,
-            when {
-                destructive -> MaterialTheme.colorScheme.error.copy(alpha = 0.24f)
-                selected -> MaterialTheme.colorScheme.primary.copy(alpha = 0.30f)
-                else -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
-            }
-        )
+        contentPadding = PaddingValues(0.dp),
+        elevation = if (selected) 5.dp else 2.dp
     ) {
         Row(
             modifier = Modifier.padding(
