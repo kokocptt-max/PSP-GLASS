@@ -59,10 +59,10 @@ fun GlassSurface(
             .clip(shape)
             .background(fill, shape)
             .border(width = 1.dp, brush = edge, shape = shape),
-        contentAlignment = contentAlignment
     ) {
         Box(
             modifier = Modifier.padding(contentPadding),
+            contentAlignment = contentAlignment,
             content = content
         )
     }
