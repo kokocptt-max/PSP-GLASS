@@ -141,17 +141,18 @@ private fun QuickDockButton(action: QuickDockAction, onInteraction: () -> Unit) 
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(3.dp)
     ) {
-        Box(
-            modifier = Modifier
-                .size(38.dp)
-                .clip(CircleShape)
-                .background(if (action.active) scheme.primary else scheme.primary.copy(alpha = 0.14f)),
+        GlassSurface(
+            modifier = Modifier.size(38.dp),
+            shape = CircleShape,
+            tint = if (action.active) scheme.primary.copy(alpha = 0.28f) else GlassTintBlue,
+            contentPadding = PaddingValues(0.dp),
+            elevation = if (action.active) 5.dp else 1.dp,
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = action.icon,
                 contentDescription = null,
-                tint = if (action.active) scheme.onPrimary else scheme.primary,
+                tint = if (action.active) scheme.primary else scheme.onSurface,
                 modifier = Modifier.size(21.dp)
             )
         }
