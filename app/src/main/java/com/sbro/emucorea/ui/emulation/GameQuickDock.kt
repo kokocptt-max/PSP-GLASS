@@ -3,7 +3,6 @@
 
 package com.sbro.emucorea.ui.emulation
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.background
@@ -12,6 +11,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -48,8 +48,9 @@ import androidx.compose.ui.res.stringResource
 import com.sbro.emucorea.R
 import com.sbro.emucorea.data.QuickDockActionId
 import com.sbro.emucorea.ui.common.focusFrame
+import com.sbro.emucorea.ui.theme.GlassSurface
+import com.sbro.emucorea.ui.theme.GlassTintBlue
 import com.sbro.emucorea.ui.theme.neon.neonShape
-import com.sbro.emucorea.ui.theme.style.Surface
 import com.sbro.emucorea.ui.theme.style.themePattern
 
 /** One button of the quick-actions dock. */
@@ -67,13 +68,12 @@ internal data class QuickDockAction(
  */
 @Composable
 internal fun GameQuickDock(actions: List<QuickDockAction>, onInteraction: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    Surface(
+    GlassSurface(
         modifier = Modifier.themePattern(neonShape(22.dp)),
         shape = neonShape(22.dp),
-        color = scheme.surface.copy(alpha = 0.92f),
-        border = BorderStroke(1.dp, scheme.outlineVariant.copy(alpha = 0.55f)),
-        shadowElevation = 8.dp
+        tint = GlassTintBlue,
+        contentPadding = PaddingValues(0.dp),
+        elevation = 8.dp
     ) {
         Column(
             modifier = Modifier.padding(vertical = 8.dp, horizontal = 6.dp),
