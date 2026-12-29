@@ -557,17 +557,16 @@ private fun CompactAdaptiveShell(
             Box(modifier = Modifier.fillMaxSize()) {
                 content(leadingActionClick)
                 if (selected != PrimaryDestination.Home) {
-                    Surface(
-                        modifier = Modifier
-                            .padding(top = statusPadding + 12.dp, start = 12.dp),
-                        shape = neonShape(14.dp),
-                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
-                        tonalElevation = 4.dp,
-                        shadowElevation = 6.dp,
-                        onClick = leadingActionClick
-                    ) {
-                        Box(
-                            modifier = Modifier.padding(horizontal = 11.dp, vertical = 10.dp),
+                    val menuButtonModifier = Modifier
+                        .padding(top = statusPadding + 12.dp, start = 12.dp)
+                        .clickable(onClick = leadingActionClick)
+                    if (drawerVisualStyle == DrawerVisualStyle.GLASS) {
+                        GlassSurface(
+                            modifier = menuButtonModifier,
+                            shape = neonShape(14.dp),
+                            tint = GlassTintBlue,
+                            contentPadding = PaddingValues(horizontal = 11.dp, vertical = 10.dp),
+                            elevation = 5.dp,
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
@@ -576,6 +575,28 @@ private fun CompactAdaptiveShell(
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(18.dp)
                             )
+                        }
+                    } else {
+                        Surface(
+                            modifier = Modifier
+                                .padding(top = statusPadding + 12.dp, start = 12.dp),
+                            shape = neonShape(14.dp),
+                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
+                            tonalElevation = 4.dp,
+                            shadowElevation = 6.dp,
+                            onClick = leadingActionClick
+                        ) {
+                            Box(
+                                modifier = Modifier.padding(horizontal = 11.dp, vertical = 10.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Menu,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
                         }
                     }
                 }
