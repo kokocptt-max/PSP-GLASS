@@ -16,7 +16,6 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import com.sbro.emucorea.ui.common.FadingLazyRow
-import com.sbro.emucorea.ui.common.cardOutline
 import com.sbro.emucorea.ui.common.focusFrame
 import com.sbro.emucorea.ui.common.focusSilhouette
 import com.sbro.emucorea.ui.theme.style.DropdownMenuItem
@@ -133,7 +132,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
